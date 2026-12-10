@@ -934,6 +934,111 @@
 
       sendMessage(button.dataset.message);
     });
+    
+/* ---------- EMOJI PICKER ---------- */
+
+const emojiButton = document.getElementById("kv-emoji-button");
+const emojiPanel = document.getElementById("kv-emoji-panel");
+
+emojiButton.addEventListener("click", () => {
+  emojiPanel.classList.toggle("active");
+});
+
+emojiPanel.addEventListener("click", event => {
+  const button = event.target.closest("[data-emoji]");
+
+  if (!button) return;
+
+  const emoji = button.dataset.emoji;
+  const start = input.selectionStart;
+  const end = input.selectionEnd;
+  const current = input.value;
+
+  input.value =
+    current.slice(0, start) +
+    emoji +
+    current.slice(end);
+
+  input.focus();
+
+  const cursor = start + emoji.length;
+  input.setSelectionRange(cursor, cursor);
+});
+
+/* Close emoji picker when clicking outside it */
+
+document.addEventListener("click", event => {
+  if (
+    !emojiPanel.contains(event.target) &&
+    !emojiButton.contains(event.target)
+  ) {
+    emojiPanel.classList.remove("active");
+  }
+});
+
+/* ---------- VOICE INPUT ---------- */
+
+const micButton = document.getElementById("kv-mic-button");
+
+const SpeechRecognition =
+  window.SpeechRecognition ||
+  window.webkitSpeechRecognition;
+
+if (SpeechRecognition) {
+  const recognition = new SpeechRecognition();
+
+  recognition.lang = "en-US";
+  recognition.continuous = false;
+  recognition.interimResults = false;
+
+  let listening = false;
+
+  micButton.addEventListener("click", () => {
+    if (listening) {
+      recognition.stop();
+      return;
+    }
+
+    try {
+      recognition.start();
+    } catch (error) {
+      input.placeholder = "Please try the microphone again...";
+    }
+  });
+
+  recognition.onstart = () => {
+    listening = true;
+    micButton.classList.add("recording");
+    input.placeholder = "Listening to you...";
+  };
+
+  recognition.onresult = event => {
+    const transcript =
+      event.results[0][0].transcript;
+
+    input.value = input.value
+      ? input.value + " " + transcript
+      : transcript;
+
+    input.focus();
+  };
+
+  recognition.onerror = () => {
+    input.placeholder = "Voice input unavailable. Type instead.";
+  };
+
+  recognition.onend = () => {
+    listening = false;
+    micButton.classList.remove("recording");
+    input.placeholder = "Message K VIBZ...";
+  };
+
+} else {
+  micButton.addEventListener("click", () => {
+    input.placeholder =
+      "Voice input isn't supported in this browser.";
+  });
+}
 
     /* ======================================================
        17. KEYBOARD ACCESSIBILITY
