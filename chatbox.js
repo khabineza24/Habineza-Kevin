@@ -582,11 +582,19 @@
           </div>
 
           <button
-            id="kv-chat-close"
-            class="kv-chat-close"
-            type="button"
-            aria-label="Close chat"
-          >×</button>
+  id="kv-theme-toggle"
+  class="kv-theme-toggle"
+  type="button"
+  aria-label="Switch to white mode"
+  title="Switch theme"
+>☀</button>
+
+<button
+  id="kv-chat-close"
+  class="kv-chat-close"
+  type="button"
+  aria-label="Close chat"
+>×</button>
         </header>
 
         <div
@@ -655,6 +663,7 @@
 
     const toggle = wrapper.querySelector("#kv-chat-toggle");
     const close = wrapper.querySelector("#kv-chat-close");
+    const themeButton = wrapper.querySelector("#kv-theme-toggle");
     const chatWindow = wrapper.querySelector("#kv-chat-window");
     const form = wrapper.querySelector("#kv-chat-form");
     const input = wrapper.querySelector("#kv-chat-input");
@@ -751,6 +760,22 @@
 
     toggle.addEventListener("click", openChat);
     close.addEventListener("click", closeChat);
+    /* THEME SWITCH — CHATBOX ONLY */
+
+themeButton.addEventListener("click", () => {
+  const isLight = chatWindow.classList.toggle("kv-light-theme");
+
+  themeButton.textContent = isLight ? "☾" : "☀";
+
+  themeButton.setAttribute(
+    "aria-label",
+    isLight ? "Switch to dark mode" : "Switch to white mode"
+  );
+
+  themeButton.title = isLight
+    ? "Switch to dark mode"
+    : "Switch to white mode";
+});
 
     /* =======================================
        12. SEND MESSAGES
