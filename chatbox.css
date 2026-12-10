@@ -511,3 +511,218 @@
         transition: none !important;
     }
 }
+
+/* ==========================================================
+   K VIBZ CHATBOX — PREMIUM CHAT EXPERIENCE
+   Avatars, emoji picker, voice input and animations
+========================================================== */
+
+/* MESSAGE LAYOUT */
+
+.kv-chat-message {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    width: 100%;
+    animation: kvMessageIn 0.3s ease both;
+}
+
+.kv-chat-message.bot {
+    justify-content: flex-start;
+}
+
+.kv-chat-message.user {
+    justify-content: flex-end;
+}
+
+/* CARTOON AVATARS */
+
+.kv-message-avatar {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    font-size: 17px;
+
+    border: 1px solid rgba(255,255,255,0.13);
+    box-shadow: 0 3px 12px rgba(0,0,0,0.25);
+}
+
+.kv-bot-avatar {
+    background: linear-gradient(135deg, #9b6dff, #55bce8);
+}
+
+.kv-user-avatar {
+    background: linear-gradient(135deg, #273c62, #475d87);
+}
+
+/* MESSAGE BUBBLES */
+
+.kv-chat-message .kv-chat-bubble {
+    max-width: calc(84% - 5px);
+    min-width: 35px;
+    padding: 11px 13px;
+    border-radius: 16px;
+    line-height: 1.6;
+}
+
+.kv-chat-message.bot .kv-chat-bubble {
+    border-bottom-left-radius: 5px;
+}
+
+.kv-chat-message.user .kv-chat-bubble {
+    border-bottom-right-radius: 5px;
+}
+
+/* MESSAGE ANIMATION */
+
+@keyframes kvMessageIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* EMOJI PICKER */
+
+.kv-emoji-panel {
+    display: none;
+    flex-wrap: wrap;
+    gap: 5px;
+
+    padding: 10px 12px;
+
+    background: #141b2e;
+    border-top: 1px solid rgba(255,255,255,0.07);
+}
+
+.kv-emoji-panel.active {
+    display: flex;
+    animation: kvMessageIn 0.2s ease;
+}
+
+.kv-emoji-panel button {
+    width: 34px;
+    height: 34px;
+
+    border: none;
+    border-radius: 9px;
+
+    background: transparent;
+    font-size: 19px;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.kv-emoji-panel button:hover {
+    background: rgba(155,109,255,0.2);
+    transform: scale(1.15);
+}
+
+/* CHAT INPUT TOOL BUTTONS */
+
+.kv-chat-form {
+    gap: 7px;
+}
+
+.kv-tool-button {
+    width: 34px;
+    height: 38px;
+    flex-shrink: 0;
+
+    border: none;
+    border-radius: 10px;
+
+    color: #c9b7ff;
+    background: rgba(155,109,255,0.12);
+
+    font-size: 20px;
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.kv-tool-button:hover {
+    color: white;
+    background: rgba(155,109,255,0.3);
+    transform: translateY(-2px);
+}
+
+.kv-chat-form input {
+    flex: 1;
+    width: 0;
+    min-width: 0;
+}
+
+/* MICROPHONE RECORDING STATE */
+
+.kv-tool-button.recording {
+    color: white;
+    background: #e84c72;
+    animation: kvMicPulse 1s infinite;
+}
+
+@keyframes kvMicPulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(232,76,114,0.4);
+    }
+
+    50% {
+        box-shadow: 0 0 0 7px rgba(232,76,114,0);
+    }
+}
+
+/* SEND BUTTON */
+
+.kv-send-button {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kv-send-button:hover {
+    transform: scale(1.08);
+}
+
+/* SUGGESTION BUTTONS */
+
+.kv-chat-suggestions button {
+    transition: 0.2s ease;
+}
+
+.kv-chat-suggestions button:active {
+    transform: scale(0.95);
+}
+
+/* MOBILE CHAT */
+
+@media (max-width: 600px) {
+    .kv-message-avatar {
+        width: 29px;
+        height: 29px;
+        font-size: 15px;
+    }
+
+    .kv-chat-message {
+        gap: 6px;
+    }
+
+    .kv-chat-message .kv-chat-bubble {
+        max-width: calc(84% - 3px);
+        padding: 10px 11px;
+    }
+
+    .kv-tool-button {
+        width: 31px;
+        font-size: 18px;
+    }
+}
