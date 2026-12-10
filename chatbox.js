@@ -933,7 +933,7 @@
       if (!button) return;
 
       sendMessage(button.dataset.message);
-    });
+    })
     
 /* ---------- EMOJI PICKER ---------- */
 
@@ -1039,6 +1039,7 @@ if (SpeechRecognition) {
       "Voice input isn't supported in this browser.";
   });
 }
+
 
     /* ======================================================
        17. KEYBOARD ACCESSIBILITY
