@@ -726,3 +726,195 @@
         font-size: 18px;
     }
 }
+
+/* ==========================================================
+   K VIBZ — CHATBOX THEME SWITCH
+   Light and dark themes, chatbot only
+========================================================== */
+
+/* THEME BUTTON */
+
+.kv-theme-toggle {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 50%;
+
+    color: #ffe18a;
+    background: rgba(255,255,255,.08);
+
+    font-size: 17px;
+    cursor: pointer;
+
+    transition: .25s ease;
+}
+
+.kv-theme-toggle:hover {
+    transform: rotate(20deg) scale(1.1);
+    background: rgba(155,109,255,.25);
+}
+
+/* LIGHT THEME — CHAT WINDOW ONLY */
+
+.kv-chat-window.kv-light-theme {
+    background: #f4f6fc;
+    border-color: #dce1ed;
+
+    box-shadow: 0 20px 70px rgba(25,35,65,.2);
+}
+
+/* HEADER */
+
+.kv-chat-window.kv-light-theme .kv-chat-header {
+    background: linear-gradient(120deg,#ffffff,#eef0fb);
+    border-bottom-color: #e2e5ef;
+}
+
+.kv-chat-window.kv-light-theme .kv-chat-heading strong {
+    color: #20243a;
+}
+
+.kv-chat-window.kv-light-theme .kv-chat-heading small {
+    color: #159b70;
+}
+
+.kv-chat-window.kv-light-theme .kv-chat-close {
+    color: #50566c;
+    background: #e8eaf3;
+}
+
+.kv-chat-window.kv-light-theme .kv-chat-close:hover {
+    color: #20243a;
+    background: #dce0ed;
+}
+
+.kv-chat-window.kv-light-theme .kv-theme-toggle {
+    color: #6c55b5;
+    background: #e8e3fa;
+    border-color: #ded5f5;
+}
+
+/* MESSAGE BACKGROUND */
+
+.kv-chat-window.kv-light-theme .kv-chat-messages {
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(155,109,255,.07),
+            transparent 35%
+        ),
+        #f4f6fc;
+
+    scrollbar-color: #c4bddc transparent;
+}
+
+.kv-chat-window.kv-light-theme .kv-chat-messages::-webkit-scrollbar-thumb {
+    background: #c4bddc;
+}
+
+/* ASSISTANT MESSAGE */
+
+.kv-chat-window.kv-light-theme .kv-chat-message.bot .kv-chat-bubble {
+    color: #252b40;
+    background: #ffffff;
+    border: 1px solid #e7e9f1;
+
+    box-shadow: 0 3px 10px rgba(30,40,70,.04);
+}
+
+/* VISITOR MESSAGE */
+
+.kv-chat-window.kv-light-theme .kv-chat-message.user .kv-chat-bubble {
+    color: #ffffff;
+    background: linear-gradient(135deg,#8057db,#6251b8);
+}
+
+/* SUGGESTIONS */
+
+.kv-chat-window.kv-light-theme .kv-chat-suggestions {
+    background: #f4f6fc;
+    border-top-color: #e2e5ef;
+}
+
+.kv-chat-window.kv-light-theme .kv-chat-suggestions button {
+    color: #6545ae;
+    background: #eee9fb;
+    border-color: #d9cef5;
+}
+
+.kv-chat-window.kv-light-theme .kv-chat-suggestions button:hover {
+    color: #ffffff;
+    background: #8057db;
+}
+
+/* EMOJI PANEL */
+
+.kv-chat-window.kv-light-theme .kv-emoji-panel {
+    background: #ffffff;
+    border-top-color: #e2e5ef;
+}
+
+.kv-chat-window.kv-light-theme .kv-emoji-panel button:hover {
+    background: #eee9fb;
+}
+
+/* INPUT AREA */
+
+.kv-chat-window.kv-light-theme .kv-chat-form {
+    background: #ffffff;
+    border-top-color: #e2e5ef;
+}
+
+.kv-chat-window.kv-light-theme .kv-chat-form input {
+    color: #252b40;
+    background: #f4f6fc;
+    border-color: #dfe2ed;
+}
+
+.kv-chat-window.kv-light-theme .kv-chat-form input::placeholder {
+    color: #858ba0;
+}
+
+.kv-chat-window.kv-light-theme .kv-chat-form input:focus {
+    border-color: #9b6dff;
+}
+
+/* EMOJI AND MICROPHONE BUTTONS */
+
+.kv-chat-window.kv-light-theme .kv-tool-button {
+    color: #7252bd;
+    background: #eee9fb;
+}
+
+.kv-chat-window.kv-light-theme .kv-tool-button:hover {
+    color: #55359e;
+    background: #e1d8fa;
+}
+
+/* KEEP RECORDING STATE VISIBLE IN BOTH THEMES */
+
+.kv-chat-window.kv-light-theme .kv-tool-button.recording {
+    color: #ffffff;
+    background: #e84c72;
+}
+
+/* SMOOTH THEME TRANSITIONS */
+
+.kv-chat-window,
+.kv-chat-window .kv-chat-header,
+.kv-chat-window .kv-chat-messages,
+.kv-chat-window .kv-chat-form,
+.kv-chat-window .kv-chat-suggestions,
+.kv-chat-window .kv-chat-bubble,
+.kv-chat-window .kv-emoji-panel {
+    transition:
+        background-color .25s ease,
+        border-color .25s ease,
+        color .25s ease;
+}
