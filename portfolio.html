@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,8 +11,11 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
   <title>Portfolio | K VIBZ</title>
-  <meta name="description" content="Music, projects and services by Habineza Kevin, K VIBZ — music producer, piano player and hairdressing trainee in Rwanda.">
 
+  <meta name="description"
+    content="Music, projects and services by Habineza Kevin, K VIBZ — music producer, piano player and hairdressing trainee in Rwanda.">
+
+  <!-- CSS FILES -->
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="chatbox.css">
   <link rel="stylesheet" href="extras.css">
@@ -20,21 +24,30 @@
   <script>
     document.documentElement.classList.add('js');
   </script>
+
 </head>
 
 <body>
 
-  <!-- HEADER -->
+  <!-- ==========================================
+       HEADER
+  =========================================== -->
+
   <header class="site-header">
 
     <a href="index.html" class="brand">
-      <img src="apple-touch-icon.png" alt="K VIBZ Logo" class="brand-logo">
+      <img
+        src="apple-touch-icon.png"
+        alt="K VIBZ Logo"
+        class="brand-logo">
     </a>
 
     <div class="header-ticker" aria-hidden="true">
+
       <span class="ticker-dot"></span>
 
       <div class="ticker-window">
+
         <div class="ticker-track">
           <span>Music Producer</span>
           <span>Creative</span>
@@ -44,31 +57,48 @@
           <span>Dreamer</span>
           <span>Lifelong Learner</span>
         </div>
+
       </div>
+
     </div>
 
-    <button class="nav-toggle" type="button"
-      aria-label="Open menu" aria-expanded="false">
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-label="Open menu"
+      aria-expanded="false">
+
       <span></span>
       <span></span>
       <span></span>
+
     </button>
 
     <nav class="navigation">
+
       <a href="index.html">Welcome</a>
       <a href="home.html">Home</a>
       <a href="about.html">About</a>
       <a href="skills.html">Skills</a>
       <a href="portfolio.html" class="active">Portfolio</a>
       <a href="contact.html">Contact</a>
+
     </nav>
 
   </header>
 
 
+  <!-- ==========================================
+       MAIN CONTENT
+  =========================================== -->
+
   <main class="page-container portfolio-page">
 
-    <!-- 1. HERO SECTION -->
+
+    <!-- ==========================================
+         1. HERO SECTION
+    =========================================== -->
+
     <section class="pf-hero">
 
       <p class="eyebrow">MY WORK</p>
@@ -79,74 +109,127 @@
       </h1>
 
       <p class="page-description">
-        Music, practical skills and creative projects. Press play,
-        explore my work, and tell me what you'd like to build together.
+        Music, practical skills and creative projects.
+        Press play, explore my work, and tell me what
+        you'd like to build together.
       </p>
 
       <div class="pf-hero-buttons">
-        <a href="#music" class="btn btn-primary">▶ Listen now</a>
-        <a href="#projects" class="btn btn-outline">See projects</a>
-        <a href="contact.html" class="btn btn-outline">Work with me ↗</a>
+
+        <a href="#music" class="btn btn-primary">
+          ▶ Listen now
+        </a>
+
+        <a href="#projects" class="btn btn-outline">
+          See projects
+        </a>
+
+        <a href="contact.html" class="btn btn-outline">
+          Work with me ↗
+        </a>
+
       </div>
 
     </section>
 
 
-    <!-- 2. MUSIC PLAYER -->
+    <!-- ==========================================
+         2. MUSIC PLAYER
+    =========================================== -->
+
     <section class="pf-section" id="music">
 
       <div class="section-head reveal">
+
         <p class="eyebrow">LISTEN</p>
+
         <h2>My beats &amp; sounds</h2>
 
         <p class="page-description">
           Listen to my music experiments, beats and piano ideas.
         </p>
+
       </div>
 
 
       <!-- MAIN MUSIC PLAYER -->
+
       <div class="player reveal">
+
+        <!-- MAIN COVER IMAGE -->
 
         <figure class="player-cover pf-frame">
 
           <img
             id="player-cover-image"
-            src="salsa.jpg"
-          >
+            src="skull.jpg"
+            alt="K VIBZ music cover">
 
           <span class="pf-placeholder">
+
             <b>♫</b>
+
             <small>K VIBZ MUSIC</small>
+
           </span>
 
         </figure>
 
 
+        <!-- PLAYER INFORMATION -->
+
         <div class="player-main">
 
-          <p class="player-label">NOW PLAYING</p>
+          <p class="player-label">
+            NOW PLAYING
+          </p>
 
-          <h3 class="player-title">Online</h3>
+          <h3 class="player-title">
+            Online
+          </h3>
 
-          <p class="player-meta">Afrobeat · K VIBZ</p>
+          <p class="player-meta">
+            Afrobeat · K VIBZ
+          </p>
 
+
+          <!-- EQUALIZER -->
 
           <div class="player-eq" aria-hidden="true">
-            <span></span><span></span><span></span>
-            <span></span><span></span><span></span>
-            <span></span><span></span><span></span>
-            <span></span><span></span><span></span>
-            <span></span><span></span><span></span>
-            <span></span><span></span><span></span>
-            <span></span><span></span><span></span>
+
             <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+
           </div>
 
 
+          <!-- AUDIO PROGRESS -->
+
           <div class="player-seek">
 
-            <span class="player-time" data-cur>0:00</span>
+            <span class="player-time" data-cur>
+              0:00
+            </span>
 
             <input
               class="player-range"
@@ -154,84 +237,132 @@
               min="0"
               max="1000"
               value="0"
-              aria-label="Seek through track"
-            >
+              aria-label="Seek through track">
 
-            <span class="player-time" data-dur>0:00</span>
+            <span class="player-time" data-dur>
+              0:00
+            </span>
 
           </div>
 
+
+          <!-- PLAYER CONTROLS -->
 
           <div class="player-controls">
 
-            <button class="pc-btn pc-prev"
-              type="button" aria-label="Previous track">
+            <button
+              class="pc-btn pc-prev"
+              type="button"
+              aria-label="Previous track">
+
               ⏮
+
             </button>
 
-            <button class="pc-btn pc-play"
-              type="button" aria-label="Play">
+            <button
+              class="pc-btn pc-play"
+              type="button"
+              aria-label="Play">
+
               ▶
+
             </button>
 
-            <button class="pc-btn pc-next"
-              type="button" aria-label="Next track">
+            <button
+              class="pc-btn pc-next"
+              type="button"
+              aria-label="Next track">
+
               ⏭
+
             </button>
 
           </div>
 
-          <p class="player-status" role="status"></p>
+
+          <!-- PLAYER STATUS -->
+
+          <p
+            class="player-status"
+            role="status"
+            aria-live="polite">
+          </p>
 
         </div>
 
       </div>
 
 
-      <!-- MUSIC TRACK LIST -->
+      <!-- ==========================================
+           MUSIC TRACK LIST
+      =========================================== -->
+
       <div class="tracklist reveal">
+
+
+        <!-- TRACK 1 -->
 
         <button
           class="track active"
           type="button"
           data-src="Online k_ vibe.mp3"
           data-cover="skull.jpg"
-          data-title="Beat 01"
-          data-meta="Afrobeat · K VIBZ"
-        >
+          data-title="Online"
+          data-meta="Afrobeat · K VIBZ">
+
           <span class="track-num">01</span>
 
           <span class="track-info">
+
             <strong>Online</strong>
+
             <small>Afrobeat</small>
+
           </span>
 
           <span class="track-bars" aria-hidden="true">
-            <i></i><i></i><i></i>
+
+            <i></i>
+            <i></i>
+            <i></i>
+
           </span>
+
         </button>
 
+
+        <!-- TRACK 2 -->
 
         <button
           class="track"
           type="button"
           data-src="Shake u Body Ky.mp3"
           data-cover="salsa.jpg"
-          data-title="Beat 02"
-          data-meta="Afro-kompa · K VIBZ"
-        >
+          data-title="Shake Your Body"
+          data-meta="Afro-kompa · K VIBZ">
+
           <span class="track-num">02</span>
 
           <span class="track-info">
+
             <strong>Shake Your Body</strong>
+
             <small>Afro-kompa</small>
+
           </span>
 
           <span class="track-bars" aria-hidden="true">
-            <i></i><i></i><i></i>
+
+            <i></i>
+            <i></i>
+            <i></i>
+
           </span>
+
         </button>
 
+
+        <!-- TRACK 3 -->
 
         <button
           class="track"
@@ -239,39 +370,57 @@
           data-src="The 1st.mp3"
           data-cover="unknown.jpg"
           data-title="Piano Idea 01"
-          data-meta="Piano · K VIBZ"
-        >
+          data-meta="Piano · K VIBZ">
+
           <span class="track-num">03</span>
 
           <span class="track-info">
+
             <strong>Soul</strong>
+
             <small>Piano</small>
+
           </span>
 
           <span class="track-bars" aria-hidden="true">
-            <i></i><i></i><i></i>
+
+            <i></i>
+            <i></i>
+            <i></i>
+
           </span>
+
         </button>
 
+
+        <!-- TRACK 4 -->
 
         <button
           class="track"
           type="button"
           data-src="holi by fenzo final project 2.mp3"
           data-cover="guitarist.jpg"
-          data-title="Beat 04"
-          data-meta="Afrobeat · K VIBZ"
-        >
+          data-title="Holi"
+          data-meta="Afrobeat · K VIBZ">
+
           <span class="track-num">04</span>
 
           <span class="track-info">
+
             <strong>Holi</strong>
+
             <small>Afrobeat</small>
+
           </span>
 
           <span class="track-bars" aria-hidden="true">
-            <i></i><i></i><i></i>
+
+            <i></i>
+            <i></i>
+            <i></i>
+
           </span>
+
         </button>
 
       </div>
@@ -279,7 +428,10 @@
     </section>
 
 
-    <!-- 3. PROJECTS -->
+    <!-- ==========================================
+         3. PROJECTS
+    =========================================== -->
+
     <section class="pf-section" id="projects">
 
       <div class="section-head reveal">
@@ -297,51 +449,86 @@
 
 
       <!-- PROJECT FILTERS -->
-      <div class="filter-bar reveal" role="group"
+
+      <div
+        class="filter-bar reveal"
+        role="group"
         aria-label="Filter projects">
 
-        <button class="filter-btn active"
-          type="button" data-filter="all">All</button>
+        <button
+          class="filter-btn active"
+          type="button"
+          data-filter="all"
+          aria-pressed="true">
+          All
+        </button>
 
-        <button class="filter-btn"
-          type="button" data-filter="music">Music</button>
+        <button
+          class="filter-btn"
+          type="button"
+          data-filter="music"
+          aria-pressed="false">
+          Music
+        </button>
 
-        <button class="filter-btn"
-          type="button" data-filter="hair">Hairdressing</button>
+        <button
+          class="filter-btn"
+          type="button"
+          data-filter="hair"
+          aria-pressed="false">
+          Hairdressing
+        </button>
 
-        <button class="filter-btn"
-          type="button" data-filter="writing">Writing</button>
+        <button
+          class="filter-btn"
+          type="button"
+          data-filter="writing"
+          aria-pressed="false">
+          Writing
+        </button>
 
-        <button class="filter-btn"
-          type="button" data-filter="community">Community</button>
+        <button
+          class="filter-btn"
+          type="button"
+          data-filter="community"
+          aria-pressed="false">
+          Community
+        </button>
 
       </div>
 
 
       <!-- PROJECT GALLERY -->
+
       <div class="work-grid">
 
 
         <!-- PROJECT 1 -->
-        <article class="work-card reveal"
-          data-category="music" style="--delay:0s">
+
+        <article
+          class="work-card reveal"
+          data-category="music"
+          style="--delay:0s">
 
           <figure class="work-image pf-frame">
 
             <img
               src="images/speaker.jpg"
               alt="Beat making in Logic Pro"
-              onerror="this.style.display='none'"
-            >
+              onerror="this.style.display='none'">
 
             <span class="pf-placeholder">
+
               <b>＋</b>
+
               <small>images/speaker.jpg</small>
+
             </span>
 
           </figure>
 
           <div class="work-body">
+
             <span class="work-tag">MUSIC</span>
 
             <h3>Beat Making in Logic Pro</h3>
@@ -350,31 +537,38 @@
               Arranging drums, bass and chords, choosing sounds
               and learning the basics of mixing.
             </p>
+
           </div>
 
         </article>
 
 
         <!-- PROJECT 2 -->
-        <article class="work-card reveal"
-          data-category="music" style="--delay:0.1s">
+
+        <article
+          class="work-card reveal"
+          data-category="music"
+          style="--delay:0.1s">
 
           <figure class="work-image pf-frame">
 
             <img
               src="images/salsa.jpg"
               alt="Piano melodies and chords"
-              onerror="this.style.display='none'"
-            >
+              onerror="this.style.display='none'">
 
             <span class="pf-placeholder">
+
               <b>＋</b>
+
               <small>images/salsa.jpg</small>
+
             </span>
 
           </figure>
 
           <div class="work-body">
+
             <span class="work-tag">MUSIC</span>
 
             <h3>Piano Melodies &amp; Chords</h3>
@@ -383,31 +577,38 @@
               Exploring chords and melodies on the piano,
               then using them as the starting point for songs.
             </p>
+
           </div>
 
         </article>
 
 
         <!-- PROJECT 3 -->
-        <article class="work-card reveal"
-          data-category="music" style="--delay:0.2s">
+
+        <article
+          class="work-card reveal"
+          data-category="music"
+          style="--delay:0.2s">
 
           <figure class="work-image pf-frame">
 
             <img
               src="images/unknown.jpg"
               alt="Afrobeat and Afro-kompa experiments"
-              onerror="this.style.display='none'"
-            >
+              onerror="this.style.display='none'">
 
             <span class="pf-placeholder">
+
               <b>＋</b>
+
               <small>images/unknown.jpg</small>
+
             </span>
 
           </figure>
 
           <div class="work-body">
+
             <span class="work-tag">MUSIC</span>
 
             <h3>Afrobeat &amp; Afro-kompa Sketches</h3>
@@ -416,31 +617,38 @@
               Trying out rhythms and grooves from the styles
               I love, one small idea at a time.
             </p>
+
           </div>
 
         </article>
 
 
         <!-- PROJECT 4 -->
-        <article class="work-card reveal"
-          data-category="hair" style="--delay:0s">
+
+        <article
+          class="work-card reveal"
+          data-category="hair"
+          style="--delay:0s">
 
           <figure class="work-image pf-frame">
 
             <img
               src="images/skull.jpg"
               alt="Hairdressing practice"
-              onerror="this.style.display='none'"
-            >
+              onerror="this.style.display='none'">
 
             <span class="pf-placeholder">
+
               <b>＋</b>
+
               <small>images/skull.jpg</small>
+
             </span>
 
           </figure>
 
           <div class="work-body">
+
             <span class="work-tag">HAIRDRESSING</span>
 
             <h3>Hairdressing Practice</h3>
@@ -449,31 +657,38 @@
               Building practical techniques, attention to detail
               and a professional approach to service.
             </p>
+
           </div>
 
         </article>
 
 
         <!-- PROJECT 5 -->
-        <article class="work-card reveal"
-          data-category="writing" style="--delay:0.1s">
+
+        <article
+          class="work-card reveal"
+          data-category="writing"
+          style="--delay:0.1s">
 
           <figure class="work-image pf-frame">
 
             <img
               src="images/project-5.jpg"
               alt="Research and writing"
-              onerror="this.style.display='none'"
-            >
+              onerror="this.style.display='none'">
 
             <span class="pf-placeholder">
+
               <b>＋</b>
+
               <small>images/project-5.jpg</small>
+
             </span>
 
           </figure>
 
           <div class="work-body">
+
             <span class="work-tag">WRITING</span>
 
             <h3>Research &amp; Writing</h3>
@@ -482,31 +697,38 @@
               Work from my History, Geography and Literature
               studies: reading, researching and interpreting.
             </p>
+
           </div>
 
         </article>
 
 
         <!-- PROJECT 6 -->
-        <article class="work-card reveal"
-          data-category="community" style="--delay:0.2s">
+
+        <article
+          class="work-card reveal"
+          data-category="community"
+          style="--delay:0.2s">
 
           <figure class="work-image pf-frame">
 
             <img
               src="images/project-6.jpg"
               alt="Community and teamwork"
-              onerror="this.style.display='none'"
-            >
+              onerror="this.style.display='none'">
 
             <span class="pf-placeholder">
+
               <b>＋</b>
+
               <small>images/project-6.jpg</small>
+
             </span>
 
           </figure>
 
           <div class="work-body">
+
             <span class="work-tag">COMMUNITY</span>
 
             <h3>Community &amp; Teamwork</h3>
@@ -515,6 +737,7 @@
               Group activities and projects that taught me
               patience, communication and responsibility.
             </p>
+
           </div>
 
         </article>
@@ -524,7 +747,10 @@
     </section>
 
 
-    <!-- 4. SERVICES -->
+    <!-- ==========================================
+         4. SERVICES
+    =========================================== -->
+
     <section class="pf-section">
 
       <div class="section-head reveal">
@@ -542,7 +768,11 @@
 
       <div class="service-grid">
 
-        <a class="service reveal"
+
+        <!-- MUSIC -->
+
+        <a
+          class="service reveal"
           href="contact.html?topic=music"
           style="--delay:0s">
 
@@ -560,7 +790,10 @@
         </a>
 
 
-        <a class="service reveal"
+        <!-- HAIRDRESSING -->
+
+        <a
+          class="service reveal"
           href="contact.html?topic=hair"
           style="--delay:0.1s">
 
@@ -578,7 +811,10 @@
         </a>
 
 
-        <a class="service reveal"
+        <!-- OPPORTUNITIES -->
+
+        <a
+          class="service reveal"
           href="contact.html?topic=business"
           style="--delay:0.2s">
 
@@ -596,7 +832,10 @@
         </a>
 
 
-        <a class="service reveal"
+        <!-- HELLO -->
+
+        <a
+          class="service reveal"
           href="contact.html?topic=hello"
           style="--delay:0.3s">
 
@@ -617,7 +856,10 @@
     </section>
 
 
-    <!-- 5. MY JOURNEY -->
+    <!-- ==========================================
+         5. MY JOURNEY
+    =========================================== -->
+
     <section class="pf-section">
 
       <div class="section-head reveal">
@@ -631,7 +873,12 @@
 
       <div class="timeline">
 
-        <div class="tl-item reveal" style="--delay:0s">
+
+        <!-- PRESENT -->
+
+        <div
+          class="tl-item reveal"
+          style="--delay:0s">
 
           <span class="tl-dot"></span>
 
@@ -648,7 +895,11 @@
         </div>
 
 
-        <div class="tl-item reveal" style="--delay:0.12s">
+        <!-- 2027 -->
+
+        <div
+          class="tl-item reveal"
+          style="--delay:0.12s">
 
           <span class="tl-dot"></span>
 
@@ -665,7 +916,11 @@
         </div>
 
 
-        <div class="tl-item reveal" style="--delay:0.24s">
+        <!-- FUTURE -->
+
+        <div
+          class="tl-item reveal"
+          style="--delay:0.24s">
 
           <span class="tl-dot"></span>
 
@@ -686,34 +941,41 @@
     </section>
 
 
-    <!-- 6. CV -->
-   
-<section class="cv-card reveal">
+    <!-- ==========================================
+         6. CV
+    =========================================== -->
 
-  <div>
+    <section class="cv-card reveal">
 
-    <p class="eyebrow">DOWNLOAD</p>
+      <div>
 
-    <h2>My CV</h2>
+        <p class="eyebrow">DOWNLOAD</p>
 
-    <p class="page-description">
-      A short summary of my education, skills and goals.
-    </p>
+        <h2>My CV</h2>
 
-  </div>
+        <p class="page-description">
+          A short summary of my education, skills and goals.
+        </p>
 
-  <a class="btn btn-primary"
-     href="https://docs.google.com/document/d/1fqbspNod7MclZHVf9zpCyPzkP584SZPl/edit?usp=sharing"
-     target="_blank"
-     rel="noopener noreferrer">
+      </div>
 
-    ⬇ View My CV
+      <a
+        class="btn btn-primary"
+        href="https://docs.google.com/document/d/1fqbspNod7MclZHVf9zpCyPzkP584SZPl/edit?usp=sharing"
+        target="_blank"
+        rel="noopener noreferrer">
 
-  </a>
+        ⬇ View My CV
+
+      </a>
+
     </section>
 
 
-    <!-- 7. CONTACT CALL TO ACTION -->
+    <!-- ==========================================
+         7. CONTACT CALL TO ACTION
+    =========================================== -->
+
     <section class="pf-cta reveal">
 
       <h2>Have an idea? Let's make it real.</h2>
@@ -731,7 +993,10 @@
   </main>
 
 
-  <!-- FOOTER -->
+  <!-- ==========================================
+       FOOTER
+  =========================================== -->
+
   <footer class="site-footer">
 
     <p>© 2026 K VIBZ · Habineza Kevin</p>
@@ -741,7 +1006,10 @@
   </footer>
 
 
-  <!-- JAVASCRIPT FILES -->
+  <!-- ==========================================
+       JAVASCRIPT FILES
+  =========================================== -->
+
   <script src="config.js"></script>
   <script src="script.js"></script>
   <script src="chatbox.js"></script>
