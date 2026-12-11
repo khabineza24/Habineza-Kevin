@@ -47,7 +47,7 @@
 
     school: {
       keywords: [
-        "agahozo", "asyv", "youth village", "liquidnet",
+        "agahozo", "asyv", "youth village", "liquidnet","school",
         "school life", "student life"
       ],
       answer:
