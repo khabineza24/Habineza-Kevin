@@ -8,7 +8,9 @@
 (function () {
   'use strict';
 
-  /* ---------- 1. MUSIC PLAYER ---------- */
+  /* ==========================================
+     1. MUSIC PLAYER
+  ========================================== */
 
   (function () {
     var player = document.querySelector('.player');
@@ -41,6 +43,8 @@
 
     var index = 0;
 
+    /* Format audio time */
+
     function formatTime(seconds) {
       if (!isFinite(seconds)) return '0:00';
 
@@ -51,10 +55,18 @@
         (remaining < 10 ? '0' : '') + remaining;
     }
 
+    /* Update progress bar */
+
     function updateProgressFill() {
       var percentage = Number(range.value) / 10;
-      range.style.setProperty('--fill', percentage + '%');
+
+      range.style.setProperty(
+        '--fill',
+        percentage + '%'
+      );
     }
+
+    /* Update playing appearance */
 
     function updatePlayingUI(isPlaying) {
       player.classList.toggle('playing', isPlaying);
@@ -74,39 +86,62 @@
       });
     }
 
+    /* Update individual track cover */
+
     function updateCover(track) {
       if (!coverEl) return;
 
       var cover = track.getAttribute('data-cover');
 
-      if (!cover) return;
-
-      // If the filename has no folder, use the images folder.
-      if (
-        cover.indexOf('images/') !== 0 &&
-        cover.indexOf('/') === -1
-      ) {
-        cover = 'images/' + cover;
+      if (!cover) {
+        coverEl.removeAttribute('src');
+        player.classList.remove('has-cover');
+        return;
       }
 
-      coverEl.style.display = '';
+      // Clear the previous image handlers.
+      coverEl.onload = null;
+      coverEl.onerror = null;
+
+      player.classList.remove('has-cover');
+
+      coverEl.onload = function () {
+        player.classList.add('has-cover');
+      };
+
+      coverEl.onerror = function () {
+        player.classList.remove('has-cover');
+
+        status.textContent =
+          'Cover image not found: ' + cover;
+      };
+
+      // Use the exact path supplied in HTML.
       coverEl.src = cover;
+
+      // Handle cached images.
+      if (coverEl.complete && coverEl.naturalWidth > 0) {
+        player.classList.add('has-cover');
+      }
     }
+
+    /* Load selected track */
 
     function loadTrack(newIndex, autoplay) {
       index = (newIndex + tracks.length) % tracks.length;
 
       var track = tracks[index];
+
       var source = track.getAttribute('data-src');
 
       if (!source) {
-        status.textContent = 'This track has no audio file path.';
+        status.textContent =
+          'This track has no audio file path.';
         return;
       }
 
       audio.pause();
 
-      // Load the exact filename from the HTML data-src.
       audio.src = source;
       audio.load();
 
@@ -124,12 +159,13 @@
       });
 
       range.value = 0;
+
       updateProgressFill();
 
       curEl.textContent = '0:00';
       durEl.textContent = '0:00';
 
-      status.textContent = '';
+      if (!coverEl) status.textContent = '';
 
       updatePlayingUI(false);
 
@@ -145,7 +181,8 @@
       }
     }
 
-    // Audio events
+    /* Audio events */
+
     audio.addEventListener('play', function () {
       updatePlayingUI(true);
       status.textContent = '';
@@ -178,11 +215,12 @@
       updatePlayingUI(false);
 
       status.textContent =
-        'Audio file not found. Check this filename: ' +
+        'Audio file not found: ' +
         tracks[index].getAttribute('data-src');
     });
 
-    // Play and pause
+    /* Play and pause */
+
     playBtn.addEventListener('click', function () {
       if (audio.paused) {
         var promise = audio.play();
@@ -198,17 +236,20 @@
       }
     });
 
-    // Previous track
+    /* Previous track */
+
     prevBtn.addEventListener('click', function () {
       loadTrack(index - 1, true);
     });
 
-    // Next track
+    /* Next track */
+
     nextBtn.addEventListener('click', function () {
       loadTrack(index + 1, true);
     });
 
-    // Progress bar
+    /* Progress bar */
+
     range.addEventListener('input', function () {
       updateProgressFill();
 
@@ -218,7 +259,8 @@
       }
     });
 
-    // Track list
+    /* Track selection */
+
     tracks.forEach(function (track, i) {
       track.addEventListener('click', function () {
         if (i === index) {
@@ -240,13 +282,16 @@
       });
     });
 
-    // Load first track without automatically playing.
+    /* Load first track */
+
     loadTrack(0, false);
 
   })();
 
 
-  /* ---------- 2. PROJECT FILTER ---------- */
+  /* ==========================================
+     2. PROJECT FILTER
+  ========================================== */
 
   (function () {
     var buttons = document.querySelectorAll('.filter-btn');
@@ -286,7 +331,9 @@
   })();
 
 
-  /* ---------- 3. PROJECT PHOTO LIGHTBOX ---------- */
+  /* ==========================================
+     3. PROJECT PHOTO LIGHTBOX
+  ========================================== */
 
   (function () {
     var lightbox = null;
@@ -304,8 +351,10 @@
         document.body.appendChild(lightbox);
 
         lightbox.addEventListener('click', function (event) {
-          if (event.target === lightbox ||
-              event.target.tagName === 'BUTTON') {
+          if (
+            event.target === lightbox ||
+            event.target.tagName === 'BUTTON'
+          ) {
             lightbox.classList.remove('open');
           }
         });
@@ -343,7 +392,9 @@
   })();
 
 
-  /* ---------- 4. CV CONFIGURATION ---------- */
+  /* ==========================================
+     4. CV CONFIGURATION
+  ========================================== */
 
   var cvLink = document.querySelector('.cv-card a[download]');
 
