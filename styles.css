@@ -131,7 +131,7 @@ main {
     width: min(1280px, 94%);
     margin: 12px auto 0;
     padding: 12px 20px;
-    overflow: hidden;
+    overflow: visible;
 
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
