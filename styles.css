@@ -294,6 +294,86 @@ main {
     box-shadow: 0 6px 20px rgba(126, 83, 245, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
+/* ==========================================
+   EXPLORE MORE DROPDOWN MENU
+========================================== */
+
+.navigation .dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.navigation .dropbtn {
+    padding: 10px 16px;
+    border: 1px solid transparent;
+    border-radius: 11px;
+
+    color: #c3cbe0;
+    background: transparent;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+}
+
+.navigation .dropbtn:hover,
+.navigation .dropdown:focus-within .dropbtn {
+    color: white;
+    background: rgba(155, 109, 255, 0.14);
+    border-color: rgba(155, 109, 255, 0.4);
+}
+
+/* Dropdown contents */
+
+.navigation .dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+
+    min-width: 210px;
+    padding: 8px;
+
+    background: rgba(10, 14, 30, 0.97);
+    border: 1px solid rgba(155, 109, 255, 0.4);
+    border-radius: 13px;
+
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(20px);
+    z-index: 2000;
+}
+
+/* Show dropdown */
+
+.navigation .dropdown:hover .dropdown-content,
+.navigation .dropdown:focus-within .dropdown-content {
+    display: block;
+}
+
+/* Dropdown links */
+
+.navigation .dropdown-content a {
+    display: block;
+    padding: 11px 13px;
+
+    color: #dfe4fa;
+    font-size: 13px;
+    border-radius: 8px;
+    white-space: nowrap;
+}
+
+.navigation .dropdown-content a:hover {
+    color: white;
+    background: linear-gradient(
+        120deg,
+        rgba(118, 80, 233, 0.35),
+        rgba(85, 230, 245, 0.12)
+    );
+    transform: translateX(3px);
+}
+
 /* --- Menu button (phones and tablets only) --- */
 
 .nav-toggle {
