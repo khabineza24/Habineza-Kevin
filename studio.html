@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b16"><title>K VIBZ Studio | Music</title>
+  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="studio.css">
+  <script src="studio.js" defer></script>
+</head>
+<body class="kv-page studio-page">
+<header class="kv-sub-header"><a class="kv-brand" href="index.html">K VIBZ<span>.</span></a><nav class="kv-sub-nav" aria-label="Main navigation"><a href="home.html">Home</a><a href="about.html">About</a><a href="portfolio.html">Portfolio</a><a href="studio.html" aria-current="page">Studio</a><a href="achievements.html">Achievements</a><a href="contact.html">Contact</a></nav></header>
+<main class="studio-wrap">
+<section class="studio-hero"><p class="studio-kicker">K VIBZ · MUSIC PRODUCTION</p><h1>Welcome to my <span>creative space.</span></h1><p>A collection of sounds, ideas and musical experiments from my learning journey as a developing music producer.</p><div class="studio-tags"><span>AFROBEAT</span><span>AFRO-KOMPA</span><span>GOSPEL</span><span>EXPERIMENTS</span></div></section>
+<section class="studio-layout">
+<div class="studio-feature">
+  <div class="studio-cover-wrap"><img id="studioCover" src="images/skull.jpg" alt="Current music track artwork" onerror="this.style.opacity='.15'"><div class="studio-cover-label">NOW PLAYING</div></div>
+  <div class="studio-now"><p class="studio-kicker">SELECTED SOUND</p><h2 id="studioTitle">Online k_ vibe</h2><p id="studioMeta">K VIBZ · Music production</p>
+    <audio id="studioAudio" preload="metadata"></audio>
+    <div class="studio-progress-row"><span id="studioCurrent">0:00</span><input id="studioSeek" type="range" min="0" max="100" value="0" aria-label="Track progress"><span id="studioDuration">0:00</span></div>
+    <div class="studio-controls"><button id="studioPrev" type="button" aria-label="Previous track">Ⅱ‹</button><button id="studioPlay" type="button" class="studio-play" aria-label="Play">▶</button><button id="studioNext" type="button" aria-label="Next track">›Ⅱ</button></div>
+    <p id="studioStatus" class="studio-status" aria-live="polite">Choose a track to begin listening.</p>
+  </div>
+</div>
+<div class="studio-track-panel"><div class="studio-panel-heading"><div><p class="studio-kicker">LISTEN</p><h2>My tracks</h2></div><span>SELECT A TRACK</span></div>
+<div class="studio-track-list">
+<button class="studio-track is-active" type="button" data-src="Online k_ vibe.mp3" data-cover="images/skull.jpg" data-title="Online k_ vibe" data-meta="K VIBZ · Original production"><span class="studio-track-number">01</span><span><strong>Online k_ vibe</strong><small>Original production</small></span><span class="studio-track-play">▶</span></button>
+<button class="studio-track" type="button" data-src="Shake u Body Ky.mp3" data-cover="images/salsa.jpg" data-title="Shake u Body Ky" data-meta="K VIBZ · Beat / production"><span class="studio-track-number">02</span><span><strong>Shake u Body Ky</strong><small>Beat / production</small></span><span class="studio-track-play">▶</span></button>
+<button class="studio-track" type="button" data-src="The 1st.mp3" data-cover="images/unknown.jpg" data-title="The 1st" data-meta="K VIBZ · Music production"><span class="studio-track-number">03</span><span><strong>The 1st</strong><small>Music production</small></span><span class="studio-track-play">▶</span></button>
+<button class="studio-track" type="button" data-src="holi by fenzo final project 2.mp3" data-cover="images/guitarist.jpg" data-title="Holi by Fenzo" data-meta="K VIBZ · Project work"><span class="studio-track-number">04</span><span><strong>Holi by Fenzo</strong><small>Project work</small></span><span class="studio-track-play">▶</span></button>
+</div></div></section>
+<section class="studio-notes"><p class="studio-kicker">BEHIND THE SOUND</p><h2>Learning through making music.</h2><p>I use music production and piano practice to explore rhythm, arrangement, melodies and sound. Each project helps me improve my listening skills and understand how different musical elements work together.</p><div class="studio-note-grid"><article><h3>My focus</h3><p>Afrobeat rhythms, percussion, arrangement and musical ideas.</p></article><article><h3>My tools</h3><p>Logic Pro X, piano practice and continuous listening.</p></article><article><h3>My goal</h3><p>Develop a recognizable sound while learning from every project.</p></article></div></section>
+</main><footer class="kv-footer"><span>K VIBZ · Habineza Kevin</span><a href="contact.html">Contact me ↗</a></footer>
+</body></html>

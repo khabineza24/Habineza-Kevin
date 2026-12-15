@@ -1,0 +1,9 @@
+.kv-reading-progress{position:fixed;top:0;left:0;width:0;height:3px;background:linear-gradient(90deg,#9b6dff,#55e6f5);z-index:99999;transition:width .08s linear}
+.kv-enhance-controls{position:fixed;right:18px;bottom:18px;z-index:9998;display:flex;flex-direction:column;gap:9px}
+.kv-enhance-btn{width:44px;height:44px;border-radius:50%;border:1px solid rgba(155,109,255,.45);background:#11172a;color:#f4f5ff;font-size:1.05rem;cursor:pointer;box-shadow:0 5px 22px rgba(0,0,0,.25)}
+.kv-enhance-btn:hover{border-color:#55e6f5;transform:translateY(-2px)}
+html.kv-light-mode{filter:none}
+html.kv-light-mode body{background:#f4f6fc!important;color:#182033!important}
+html.kv-light-mode body :where(section,article,header,footer,nav,div).kv-light-surface{background:#fff!important;color:#182033!important}
+html.kv-light-mode .kv-enhance-btn{background:#fff;color:#182033;border-color:#c8cde0}
+@media(prefers-reduced-motion:reduce){.kv-enhance-btn{transition:none!important;scroll-behavior:auto!important}}
